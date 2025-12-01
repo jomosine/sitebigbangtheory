@@ -1,0 +1,250 @@
+html {
+    scroll-behavior: smooth;
+}
+body:-webkit-scrollbar {
+  width: 6px;
+}
+
+body:-webkit-scrollbar-track {
+    background-color: #010618;
+}
+
+body:-webkit-scrollbar-thumb {
+  background-color: #fff;
+  border-radius: 20px;
+}
+.wrapper header {
+    background-image: url("https://th.bing.com/th/id/OIP.Fm02IZnw6rk4g5KiHyQ7vwHaDG?r=0&rs=1&pid=ImgDetMain");
+    background-size: cover;
+    padding: 10px 90px;
+    position:fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between;
+    box-shadow: 0 2px #fff;
+}
+
+.wrapper header .logo img {
+    width: 150px;
+}
+
+.wrapper header nav ul {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.wrapper header nav ul li a {
+    color: #fff;
+    font-size: 18px;
+    transition: all 200ms;
+}
+
+.wrapper header nav ul li a:hover {
+    color: #be876b;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.wrapper main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 71.22px;
+}
+
+.wrapper main .first-banner {
+    background-image: url("https://cdn.wallpapersafari.com/45/96/nyO7NF.jpg");
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    padding-bottom: 100px;
+}
+
+.wrapper main .first-banner .card {
+    background-color: #fff;
+    padding: 30px 45px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.wrapper main .first-banner .card * {
+    font-family: Arcane;
+    font-size: 45px;
+    font-weight: bold;
+    color: #080808;
+}
+
+.wrapper main .first-banner .card :nth-child(2) {
+    font-size: 25px;
+    color: #2706ff;
+    width: 320px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.wrapper main .first-banner .card a {
+    background-color: #0b0b0b;
+    border: none;
+    border-radius: 25px;
+    font-size: 30px;
+    padding: 5px 40px;
+    transition: all 200ms;
+    color: #fff;
+}
+
+.wrapper main .first-banner .card a:hover {
+    background-color: #80f8f6;
+    color: #0d032db6;
+}
+
+.wrapper main .photos-banner {
+    background-image: url("https://cdn.wallpapersafari.com/38/46/RlyGhV.jpg");
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 80px;
+}
+
+.wrapper main .photos-banner h3 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-size: 45px;
+    color: #fff;
+}
+
+.wrapper main .photos-banner .images {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.wrapper main .photos-banner .images .person {
+    background-size: cover;
+    width: 250px;
+    height: 350px;
+    border-radius: 25px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px;
+    cursor: pointer;
+    border: 2px solid #fff;
+}
+
+.wrapper main .photos-banner .images .person p {
+    background-color: #003cff;
+    color: #fff;
+    font-size: 25px;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    text-align: center;
+    width: 100px;
+    border-radius: 5px;
+    opacity: 0;
+    transition: all 200ms;
+}
+
+.wrapper main .photos-banner .images .person:hover p {
+    opacity: 100%;
+}
+
+.wrapper main .photos-banner .images .Sheldon {
+    background-image: url("https://th.bing.com/th/id/R.0ddedeaf55601af87eb5b62f377103c7?rik=rj0uSuqy0LPnjg&riu=http%3a%2f%2fvignette4.wikia.nocookie.net%2fthebigbangtheory%2fimages%2ff%2ffa%2fSheldonCooper.jpg%2frevision%2flatest%3fcb%3d20160118193007%26path-prefix%3des&ehk=FzHodlBHPPNo1LUdti5ed8i3PO%2fAkixWMWyM%2fxFyn7s%3d&risl=&pid=ImgRaw&r=0");
+}
+
+.wrapper main .photos-banner .images .Leonard {
+    background-image: url("https://tv-fanatic-res.cloudinary.com/iu/s--ZdaG2bJa--/t_full/cs_srgb,f_auto,fl_strip_profile.lossy,q_auto:420/v1409017368/johnny-galecki-as-leonard-hofstadter-the-big-bang-theory.jpg");
+}
+
+.wrapper main .photos-banner .images .Penny {
+    background-image: url("https://m.media-amazon.com/images/M/MV5BMTUxMTkyODI1MF5BMl5BanBnXkFtZTYwOTE5ODc2._V1_.jpg");
+}
+
+.wrapper main .photos-banner .images .Howard {
+    background-image: url("https://th.bing.com/th/id/OIP.5bsh9reDk1V4r509DCO2RAAAAA?r=0&rs=1&pid=ImgDetMain");
+    background-position: 0 -30px;
+}
+
+.wrapper main .photos-banner .images .Haj {
+    background-image: url("https://1.bp.blogspot.com/-Xjbi9chbNNY/UwmLvJqI2FI/AAAAAAAAAWk/wA4u1BiVKAE/s1600/images+(40).jpg");
+}
+
+.wrapper main .photos-banner .images .Bernadette {
+    background-image: url("https://th.bing.com/th/id/R.1cb0cee33fb55bde4bea88faa236b4ca?rik=lLn7YkJWbfUhMw&riu=http%3a%2f%2fstatic4.wikia.nocookie.net%2f__cb20130620092158%2fthe-big-bang-theory%2ffr%2fimages%2fd%2fd5%2fBernadette.jpg&ehk=zqT52IlOEpTdtBuVfC7vuTUpF0s6tvjtE%2f%2bfk9ZBVzk%3d&risl=&pid=ImgRaw&r=0");
+}
+
+.wrapper main .photos-banner .images .Amy {
+    background-image: url("https://th.bing.com/th/id/OIP.6Wfo-8Wf00Ytc8JKNDNA2gAAAA?r=0&rs=1&pid=ImgDetMain");
+    background-position: -40px;
+}
+
+.wrapper main .photos-banner .images .Stuart {
+    background-image: url("https://th.bing.com/th/id/OIP.l4Ud7JuLUd4AihzF7NMuMwHaHa?r=0&rs=1&pid=ImgDetMain");
+}
+
+.wrapper main .about-banner {
+    background-image: url("https://images8.alphacoders.com/543/543940.jpg");
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.wrapper main .about-banner .card {
+    background-color: #fff;
+    border-radius: 25px;
+    border: 2px solid #003cff;
+    padding: 30px;
+}
+
+.wrapper main .about-banner .card h3 {
+    font-family: Arcane;
+    color: #003cff;
+    font-size: 45px;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.wrapper main .about-banner .card .texts {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.wrapper main .about-banner .card .texts p {
+    text-align: center;
+    width: 800px;
+    font-size: 20px;
+}
+.wrapper footer {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background-image: url("https://i.pinimg.com/originals/1a/ba/73/1aba73d7d0cf7299158082fab3d8bfa3.jpg");
+    background-size: cover;
+    border-top: 2px solid #fff;
+}
+
+.wrapper footer h1 {
+    font-family: Arcane;
+    font-size: 25px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.wrapper footer p {
+    color: #fff;
+}
