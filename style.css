@@ -1,169 +1,252 @@
 html {
     scroll-behavior: smooth;
-}
-body:-webkit-scrollbar {
-  width: 6px;
+    scroll-padding-top: 84px;
 }
 
-body:-webkit-scrollbar-track {
-    background-color: #010618;
+body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    background-color: #050816;
+    color: #f8fafc;
+    overflow-x: hidden;
 }
 
-body:-webkit-scrollbar-thumb {
-  background-color: #fff;
-  border-radius: 20px;
+body::-webkit-scrollbar {
+    width: 8px;
 }
+
+body::-webkit-scrollbar-track {
+    background-color: #050816;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: rgba(52, 211, 153, 0.5);
+    border-radius: 20px;
+}
+
 .wrapper header {
-    background-image: url("https://th.bing.com/th/id/OIP.Fm02IZnw6rk4g5KiHyQ7vwHaDG?r=0&rs=1&pid=ImgDetMain");
+    background-image:
+        linear-gradient(rgba(5, 8, 22, 0.72), rgba(5, 8, 22, 0.85)),
+        url("https://th.bing.com/th/id/OIP.Fm02IZnw6rk4g5KiHyQ7vwHaDG?r=0&rs=1&pid=ImgDetMain");
     background-size: cover;
-    padding: 10px 90px;
-    position:fixed;
+    background-position: center;
+    backdrop-filter: blur(8px);
+    padding: 12px 48px;
+    height: 76px;
+    position: fixed;
     width: 100%;
     top: 0;
     left: 0;
+    z-index: 100;
     display: flex;
     align-items: center;
     gap: 20px;
     justify-content: space-between;
-    box-shadow: 0 2px #fff;
+    border-bottom: 1px solid rgba(52, 211, 153, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 .wrapper header .logo img {
-    width: 150px;
+    height: 52px;
+    width: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .wrapper header nav ul {
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 32px;
 }
 
 .wrapper header nav ul li a {
-    color: #fff;
-    font-size: 18px;
-    transition: all 200ms;
+    font-family: "Space Grotesk", sans-serif;
+    color: #f8fafc;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color 200ms ease;
 }
 
 .wrapper header nav ul li a:hover {
-    color: #be876b;
+    color: #34d399;
     cursor: pointer;
     text-decoration: underline;
+    text-underline-offset: 6px;
 }
+
 .wrapper main {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    margin-top: 71.22px;
+    gap: 0;
+    margin-top: 76px;
 }
 
 .wrapper main .first-banner {
-    background-image: url("https://cdn.wallpapersafari.com/45/96/nyO7NF.jpg");
+    background-image:
+        linear-gradient(
+            to top,
+            rgba(5, 8, 22, 0.88) 0%,
+            rgba(5, 8, 22, 0.25) 55%,
+            rgba(5, 8, 22, 0.45) 100%
+        ),
+        url("https://cdn.wallpapersafari.com/45/96/nyO7NF.jpg");
     background-size: cover;
-    height: 100vh;
+    background-position: center top;
+    min-height: calc(100vh - 76px);
     display: flex;
-    align-items: end;
+    align-items: flex-end;
     justify-content: center;
-    padding-bottom: 100px;
+    padding: 60px 24px 64px;
 }
 
 .wrapper main .first-banner .card {
-    background-color: #fff;
-    padding: 30px 45px;
-    border-radius: 25px;
+    background: rgba(10, 14, 30, 0.78);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 32px rgba(16, 185, 129, 0.14);
+    max-width: 780px;
+    width: 100%;
+    padding: 36px 40px;
+    border-radius: 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
-}
-
-.wrapper main .first-banner .card * {
-    font-family: Arcane;
-    font-size: 45px;
-    font-weight: bold;
-    color: #080808;
-}
-
-.wrapper main .first-banner .card :nth-child(2) {
-    font-size: 25px;
-    color: #2706ff;
-    width: 320px;
-    font-weight: normal;
+    gap: 16px;
     text-align: center;
 }
 
+.wrapper main .first-banner .card p:first-child {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.wrapper main .first-banner .card :nth-child(2) {
+    font-family: "Inter", sans-serif;
+    font-size: clamp(16px, 2vw, 20px);
+    color: #cbd5e1;
+    max-width: 520px;
+    width: 100%;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
 .wrapper main .first-banner .card a {
-    background-color: #0b0b0b;
+    font-family: "Space Grotesk", sans-serif;
+    background: linear-gradient(135deg, #059669, #10b981);
     border: none;
-    border-radius: 25px;
-    font-size: 30px;
-    padding: 5px 40px;
-    transition: all 200ms;
-    color: #fff;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 12px 36px;
+    margin-top: 6px;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.38);
+    transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
 }
 
 .wrapper main .first-banner .card a:hover {
-    background-color: #80f8f6;
-    color: #0d032db6;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(52, 211, 153, 0.55);
+    filter: brightness(1.08);
 }
 
 .wrapper main .photos-banner {
-    background-image: url("https://cdn.wallpapersafari.com/38/46/RlyGhV.jpg");
+    background-image:
+        linear-gradient(rgba(5, 8, 22, 0.78), rgba(5, 8, 22, 0.86)),
+        url("https://cdn.wallpapersafari.com/38/46/RlyGhV.jpg");
     background-size: cover;
+    background-position: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 30px;
-    padding: 80px;
+    gap: 36px;
+    padding: 80px 24px;
 }
 
 .wrapper main .photos-banner h3 {
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-    font-size: 45px;
-    color: #fff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 1px;
+    border-bottom: 3px solid rgba(52, 211, 153, 0.75);
+    padding-bottom: 10px;
 }
 
 .wrapper main .photos-banner .images {
     display: grid;
-    gap: 40px;
-    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    max-width: 1080px;
+    width: 100%;
 }
 
 .wrapper main .photos-banner .images .person {
     background-size: cover;
-    width: 250px;
-    height: 350px;
-    border-radius: 25px;
+    background-position: center top;
+    width: 100%;
+    height: 340px;
+    border-radius: 20px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding: 10px;
+    padding: 0;
+    overflow: hidden;
     cursor: pointer;
-    border: 2px solid #fff;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.wrapper main .photos-banner .images .person:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: #34d399;
+    box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.65),
+        0 0 22px rgba(52, 211, 153, 0.28);
 }
 
 .wrapper main .photos-banner .images .person p {
-    background-color: #003cff;
-    color: #fff;
-    font-size: 25px;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    background: linear-gradient(
+        to top,
+        rgba(5, 8, 22, 0.96) 0%,
+        rgba(5, 150, 105, 0.88) 75%,
+        transparent 100%
+    );
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    font-family: "Space Grotesk", sans-serif;
     text-align: center;
-    width: 100px;
-    border-radius: 5px;
+    width: 100%;
+    padding: 28px 14px 14px;
     opacity: 0;
-    transition: all 200ms;
+    transform: translateY(8px);
+    transition: opacity 220ms ease, transform 220ms ease;
 }
 
 .wrapper main .photos-banner .images .person:hover p {
-    opacity: 100%;
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .wrapper main .photos-banner .images .Sheldon {
-    background-image: url("https://th.bing.com/th/id/R.0ddedeaf55601af87eb5b62f377103c7?rik=rj0uSuqy0LPnjg&riu=http%3a%2f%2fvignette4.wikia.nocookie.net%2fthebigbangtheory%2fimages%2ff%2ffa%2fSheldonCooper.jpg%2frevision%2flatest%3fcb%3d20160118193007%26path-prefix%3des&ehk=FzHodlBHPPNo1LUdti5ed8i3PO%2fAkixWMWyM%2fxFyn7s%3d&risl=&pid=ImgRaw&r=0");
+    background-image: url("https://static.tvmaze.com/uploads/images/original_untouched/175/439561.jpg");
 }
 
 .wrapper main .photos-banner .images .Leonard {
-    background-image: url("https://tv-fanatic-res.cloudinary.com/iu/s--ZdaG2bJa--/t_full/cs_srgb,f_auto,fl_strip_profile.lossy,q_auto:420/v1409017368/johnny-galecki-as-leonard-hofstadter-the-big-bang-theory.jpg");
+    background-image: url("https://static.tvmaze.com/uploads/images/original_untouched/175/439562.jpg");
 }
 
 .wrapper main .photos-banner .images .Penny {
@@ -172,7 +255,7 @@ body:-webkit-scrollbar-thumb {
 
 .wrapper main .photos-banner .images .Howard {
     background-image: url("https://th.bing.com/th/id/OIP.5bsh9reDk1V4r509DCO2RAAAAA?r=0&rs=1&pid=ImgDetMain");
-    background-position: 0 -30px;
+    background-position: center -20px;
 }
 
 .wrapper main .photos-banner .images .Haj {
@@ -180,12 +263,11 @@ body:-webkit-scrollbar-thumb {
 }
 
 .wrapper main .photos-banner .images .Bernadette {
-    background-image: url("https://th.bing.com/th/id/R.1cb0cee33fb55bde4bea88faa236b4ca?rik=lLn7YkJWbfUhMw&riu=http%3a%2f%2fstatic4.wikia.nocookie.net%2f__cb20130620092158%2fthe-big-bang-theory%2ffr%2fimages%2fd%2fd5%2fBernadette.jpg&ehk=zqT52IlOEpTdtBuVfC7vuTUpF0s6tvjtE%2f%2bfk9ZBVzk%3d&risl=&pid=ImgRaw&r=0");
+    background-image: url("https://static.tvmaze.com/uploads/images/original_untouched/175/439566.jpg");
 }
 
 .wrapper main .photos-banner .images .Amy {
-    background-image: url("https://th.bing.com/th/id/OIP.6Wfo-8Wf00Ytc8JKNDNA2gAAAA?r=0&rs=1&pid=ImgDetMain");
-    background-position: -40px;
+    background-image: url("https://static.tvmaze.com/uploads/images/original_untouched/175/439565.jpg");
 }
 
 .wrapper main .photos-banner .images .Stuart {
@@ -193,58 +275,102 @@ body:-webkit-scrollbar-thumb {
 }
 
 .wrapper main .about-banner {
-    background-image: url("https://images8.alphacoders.com/543/543940.jpg");
+    background-image:
+        linear-gradient(rgba(5, 8, 22, 0.7), rgba(5, 8, 22, 0.82)),
+        url("https://images8.alphacoders.com/543/543940.jpg");
     background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 80px 24px;
 }
 
 .wrapper main .about-banner .card {
-    background-color: #fff;
-    border-radius: 25px;
-    border: 2px solid #003cff;
-    padding: 30px;
+    background: rgba(10, 14, 30, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(16, 185, 129, 0.12);
+    padding: 40px 44px;
+    max-width: 840px;
+    width: 100%;
 }
 
 .wrapper main .about-banner .card h3 {
-    font-family: Arcane;
-    color: #003cff;
-    font-size: 45px;
+    font-family: "Space Grotesk", sans-serif;
+    color: #34d399;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 700;
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 28px;
+    letter-spacing: 1px;
 }
 
 .wrapper main .about-banner .card .texts {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
 }
 
 .wrapper main .about-banner .card .texts p {
-    text-align: center;
-    width: 800px;
-    font-size: 20px;
+    text-align: left;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e2e8f0;
 }
+
 .wrapper footer {
-    padding: 20px;
+    padding: 28px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
-    background-image: url("https://i.pinimg.com/originals/1a/ba/73/1aba73d7d0cf7299158082fab3d8bfa3.jpg");
+    gap: 8px;
+    background-image:
+        linear-gradient(rgba(5, 8, 22, 0.78), rgba(5, 8, 22, 0.92)),
+        url("https://i.pinimg.com/originals/1a/ba/73/1aba73d7d0cf7299158082fab3d8bfa3.jpg");
     background-size: cover;
-    border-top: 2px solid #fff;
+    background-position: center;
+    border-top: 1px solid rgba(52, 211, 153, 0.3);
 }
 
 .wrapper footer h1 {
-    font-family: Arcane;
-    font-size: 25px;
-    font-weight: bold;
-    color: #fff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
 }
 
 .wrapper footer p {
-    color: #fff;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+    .wrapper header {
+        padding: 10px 20px;
+    }
+
+    .wrapper header nav ul {
+        gap: 18px;
+    }
+
+    .wrapper header nav ul li a {
+        font-size: 15px;
+    }
+
+    .wrapper main .first-banner .card,
+    .wrapper main .about-banner .card {
+        padding: 28px 22px;
+    }
+
+    .wrapper main .photos-banner,
+    .wrapper main .about-banner {
+        padding: 56px 16px;
+    }
 }
