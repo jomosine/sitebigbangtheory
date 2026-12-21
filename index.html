@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="https://th.bing.com/th/id/OIP.eK06hqiJt0KKhTJLHWCm_QHaHi?r=0&rs=1&pid=ImgDetMain"
-        type="tbbt-icon"/>
+    <meta name="description" content="Site fã de The Big Bang Theory com personagens, curiosidades, frases icônicas e o jogo Pedra, Papel, Tesoura, Lagarto, Spock.">
+    <link rel="icon" href="https://th.bing.com/th/id/OIP.eK06hqiJt0KKhTJLHWCm_QHaHi?r=0&rs=1&pid=ImgDetMain">
     <title>The Big Bang Theory</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,83 +14,210 @@
 </head>
 <body>
     <div class="wrapper">
-            <header>
-                <div class="logo">
-                    <img src="https://th.bing.com/th/id/R.9965c8033ac6f0be8033c3d6ce4e856a?rik=g%2fHx0O3jygrvcA&riu=http%3a%2f%2f2.bp.blogspot.com%2f-LgxeJXsaTBo%2fUV89sAW9uYI%2fAAAAAAAAALU%2fDCNYAGkuVmw%2fs1600%2fLogo%2bBig%2bBang%2bTheory.JPG&ehk=j4PQ1ebGzgHUkPxcOatXyC4%2bXrDmhv9jLGfGtReuEro%3d&risl=&pid=ImgRaw&r=0"alt="TBBT logo"/>
+        <header id="top-header">
+            <a href="#home" class="logo" aria-label="Voltar ao início - The Big Bang Theory">
+                <img src="https://th.bing.com/th/id/R.9965c8033ac6f0be8033c3d6ce4e856a?rik=g%2fHx0O3jygrvcA&riu=http%3a%2f%2f2.bp.blogspot.com%2f-LgxeJXsaTBo%2fUV89sAW9uYI%2fAAAAAAAAALU%2fDCNYAGkuVmw%2fs1600%2fLogo%2bBig%2bBang%2bTheory.JPG&ehk=j4PQ1ebGzgHUkPxcOatXyC4%2bXrDmhv9jLGfGtReuEro%3d&risl=&pid=ImgRaw&r=0" alt="Logo de The Big Bang Theory">
+            </a>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="primary-nav" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Início</a></li>
+                    <li><a href="#personagens" class="nav-link">Personagens</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#frases" class="nav-link">Frases</a></li>
+                    <li><a href="#jogo" class="nav-link">Jogo</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="first-banner" id="home" aria-labelledby="hero-title">
+                <div class="card">
+                    <span class="badge">⚛️ BAZINGA! • 2007 – 2019</span>
+                    <h1 id="hero-title">BEM-VINDO(A) A THE BIG BANG THEORY</h1>
+                    <p>
+                        Saiba mais sobre uma das melhores sitcoms de todos os tempos — personagens, curiosidades e diversão geek.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#personagens" class="btn-primary">VER PERSONAGENS</a>
+                        <a href="#jogo" class="btn-secondary">JOGAR AGORA</a>
+                    </div>
                 </div>
-                <nav>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#photos">Photos</a></li>
-                        <li><a href="#about">About</a></li>
-                    </ul>
-                </nav>
-                </header>
-                <main>
-                <div class="first-banner" id="home">
-                    <div class="card">
-                        <p>BEM-VINDO(A) A THE BIG BANG THEORY</p>
+            </section>
+
+            <section class="photos-banner" id="personagens" aria-labelledby="personagens-title">
+                <div class="section-header">
+                    <h2 id="personagens-title">PRINCIPAIS PERSONAGENS DA SÉRIE</h2>
+                    <p class="section-subtitle">Clique em qualquer personagem para ver detalhes, ator/atriz e frase icônica.</p>
+                    <div class="filter-group" role="group" aria-label="Filtrar personagens">
+                        <button type="button" class="filter-btn active" data-filter="todos">Todos (8)</button>
+                        <button type="button" class="filter-btn" data-filter="cientistas">Cientistas</button>
+                        <button type="button" class="filter-btn" data-filter="amigos">Amigos &amp; Família</button>
+                    </div>
+                </div>
+
+                <div class="images" id="characters-grid">
+                    <!-- Renderizado dinamicamente via script.js -->
+                </div>
+            </section>
+
+            <section class="about-banner" id="sobre" aria-labelledby="sobre-title">
+                <div class="card">
+                    <h2 id="sobre-title">SOBRE A SÉRIE</h2>
+                    <div class="stats-grid" aria-label="Estatísticas da série">
+                        <div class="stat-item">
+                            <strong>12</strong>
+                            <span>Temporadas</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>279</strong>
+                            <span>Episódios</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>2007–2019</strong>
+                            <span>Exibição Original</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>10</strong>
+                            <span>Prêmios Emmy</span>
+                        </div>
+                    </div>
+
+                    <div class="texts">
                         <p>
-                            Saiba mais sobre uma das melhores sitcons de todos os tempos.
+                            The Big Bang Theory é uma série de televisão norte-americana de comédia de situação que estreou na CBS em 24 de setembro de 2007 e terminou em 16 de maio de 2019, totalizando 279 episódios e doze temporadas.
                         </p>
-                        <a href="#about">VEJA MAIS</a>
+                        <p>
+                            Criada por Chuck Lorre e Bill Prady, a série acompanha o físico teórico Sheldon Cooper e o físico experimental Leonard Hofstadter, que dividem um apartamento em Pasadena e trabalham no Instituto de Tecnologia da Califórnia — Caltech.
+                        </p>
+                        <p>
+                            Ao lado deles estão Penny, uma garçonete e aspirante a atriz que mais tarde se torna representante farmacêutica e vizinha dos dois; o engenheiro aeroespacial Howard Wolowitz; e o astrofísico Rajesh Koothrappali.
+                        </p>
+                        <p>
+                            Os hábitos geeks e o intelecto dos quatro amigos entram em contraste cômico com as habilidades sociais e o senso comum de Penny, dando origem a momentos inesquecíveis da TV.
+                        </p>
                     </div>
                 </div>
-                <div class="photos-banner" id="photos">
-                    <h3>PRINCIPAIS PERSONAGENS DA SÉRIE</h3>
-                    <div class="images">
-                        <div class="Sheldon person">
-                            <p>Sheldon Cooper</p>
-                        </div>
-                        <div class="Leonard person">
-                            <p>Leonard Hofstadter</p>
-                        </div>
-                        <div class="Penny person">
-                            <p>Penny</p>
-                        </div>
-                        <div class="Howard person">
-                            <p>Howard Wolowitz</p>
-                        </div>
-                        <div class="Haj person">
-                            <p>Hajesh "Raj" Koothrappali</p>
-                        </div>
-                        <div class="Bernadette person">
-                            <p>Bernadette Rostenkowski-Wolowitz</p>
-                        </div>
-                        <div class="Amy person">
-                            <p>Amy Farrah Fowler</p>
-                        </div>
-                        <div class="Stuart person">
-                            <p>Stuart Bloom</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-banner" id="about">
-                    <div class="card">
-                        <h3>SOBRE</h3>
-                        <div class="texts">
-                            <p>
-                                The Big Bang Theory é uma série de televisão norte-americana de comédia de situação que estreou na CBS em 24 de setembro de 2007 e terminou em 16 de maio de 2019, totalizando 279 episódios e doze temporadas.
-                            </p>
-                            <p>
-                                Criada por Chuck Lorre e Bill Prady, a série conta com cinco personagens que vivem em Pasadena, entre eles o físico teórico Sheldon Cooper e o físico experimental Leonard Hofstadter, ambos vivendo juntos, partilhando um apartamento e trabalhando no Instituto de Tecnologia da Califórnia - Caltech.
+            </section>
 
-                            </p>
-                            <p>
-                                Penny, uma garçonete e aspirante a atriz que mais tarde se torna uma representante farmacêutica, e que vive como vizinha de ambos; e o engenheiro aeroespacial Howard Wolowitz e o astrofísico Rajesh Koothrappali, amigos e colegas de trabalho geeks, semelhantes e socialmente desajeitados de Leonard e Sheldon.
+            <section class="quotes-banner" id="frases" aria-labelledby="frases-title">
+                <div class="card quote-card">
+                    <h2 id="frases-title">FRASES ICÔNICAS</h2>
+                    <blockquote class="quote-box" aria-live="polite">
+                        <p id="quote-text">"Bazinga!"</p>
+                        <footer id="quote-author">— Sheldon Cooper</footer>
+                    </blockquote>
+                    <button type="button" id="new-quote-btn" class="btn-primary">
+                        NOVA FRASE
+                    </button>
+                </div>
+            </section>
 
-                            </p>
-                            <p>
-                                Os hábitos geeks e o intelecto dos quatro rapazes entra em contraste em relação ao efeito cômico com habilidades sociais e senso comum de Penny.
-                            </p>
+            <section class="game-banner" id="jogo" aria-labelledby="jogo-title">
+                <div class="card game-card">
+                    <h2 id="jogo-title">PEDRA, PAPEL, TESOURA, LAGARTO, SPOCK</h2>
+                    <p class="game-intro">
+                        O clássico jogo expandido popularizado por Sheldon Cooper. Escolha sua jogada contra o computador!
+                    </p>
+
+                    <div class="scoreboard" aria-label="Placar do jogo">
+                        <div class="score-box">
+                            <span>Você</span>
+                            <strong id="player-score">0</strong>
+                        </div>
+                        <div class="score-box">
+                            <span>Empates</span>
+                            <strong id="draw-score">0</strong>
+                        </div>
+                        <div class="score-box">
+                            <span>Sheldon</span>
+                            <strong id="cpu-score">0</strong>
                         </div>
                     </div>
+
+                    <div class="choices-grid" role="group" aria-label="Escolha sua jogada">
+                        <button type="button" class="choice-btn" data-choice="pedra">
+                            <span class="choice-emoji" aria-hidden="true">🪨</span>
+                            <span>Pedra</span>
+                        </button>
+                        <button type="button" class="choice-btn" data-choice="papel">
+                            <span class="choice-emoji" aria-hidden="true">📄</span>
+                            <span>Papel</span>
+                        </button>
+                        <button type="button" class="choice-btn" data-choice="tesoura">
+                            <span class="choice-emoji" aria-hidden="true">✂️</span>
+                            <span>Tesoura</span>
+                        </button>
+                        <button type="button" class="choice-btn" data-choice="lagarto">
+                            <span class="choice-emoji" aria-hidden="true">🦎</span>
+                            <span>Lagarto</span>
+                        </button>
+                        <button type="button" class="choice-btn" data-choice="spock">
+                            <span class="choice-emoji" aria-hidden="true">🖖</span>
+                            <span>Spock</span>
+                        </button>
+                    </div>
+
+                    <div class="game-result" id="game-result" aria-live="polite">
+                        Escolha uma opção acima para começar!
+                    </div>
+
+                    <button type="button" id="reset-game-btn" class="btn-secondary btn-small">
+                        Zerar Placar
+                    </button>
                 </div>
-            </main>
-             <footer>
-                <h1>Infinity School</h1>
-                <p>Site fictício - The Big Bang Theory</p>
-            </footer>
+            </section>
+        </main>
+
+        <footer>
+            <p class="footer-brand">Powered by Mota Neto</p>
+            <p class="footer-copy">Site fictício — The Big Bang Theory</p>
+        </footer>
+    </div>
+
+    <!-- Modal de detalhes do personagem -->
+    <div class="modal-overlay" id="character-modal" hidden aria-hidden="true">
+        <div
+            class="modal-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-name"
+        >
+            <button type="button" class="modal-close" id="modal-close" aria-label="Fechar detalhes">
+                &times;
+            </button>
+            <div class="modal-body">
+                <div class="modal-media">
+                    <img id="modal-img" src="" alt="">
+                    <div class="modal-fallback" id="modal-fallback" hidden></div>
+                </div>
+                <div class="modal-info">
+                    <span class="modal-role" id="modal-role"></span>
+                    <h3 id="modal-name"></h3>
+                    <p class="modal-actor" id="modal-actor"></p>
+                    <p class="modal-bio" id="modal-bio"></p>
+                    <blockquote class="modal-quote" id="modal-quote"></blockquote>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" hidden>
+        ↑
+    </button>
+
+    <script src="./script.js"></script>
 </body>
 </html>
