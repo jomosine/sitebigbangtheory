@@ -46,7 +46,37 @@
             <section class="first-banner" id="home" aria-labelledby="hero-title">
                 <div class="card">
                     <span class="badge">⚛️ BAZINGA! • 2007 – 2019</span>
-                    <h1 id="hero-title">BEM-VINDO(A) A THE BIG BANG THEORY</h1>
+                    <h1 id="hero-title">
+                        BEM-VINDO(A) A
+                        <span class="cursor-text-stage" id="cursor-text-stage" tabindex="0">
+                            <span class="cursor-selection" aria-hidden="true"></span>
+                            <span class="cursor-word">THE BIG BANG THEORY</span>
+
+                            <span class="collab-cursor cursor-sheldon" aria-hidden="true">
+                                <svg class="cursor-arrow" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 3L20 11L12.5 13.5L10 21L4 3Z" fill="currentColor" stroke="#050816" stroke-width="1.5" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="cursor-tag">Sheldon</span>
+                                <span class="cursor-comment">Esse é o meu lugar!</span>
+                            </span>
+
+                            <span class="collab-cursor cursor-penny" aria-hidden="true">
+                                <svg class="cursor-arrow" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 3L20 11L12.5 13.5L10 21L4 3Z" fill="currentColor" stroke="#050816" stroke-width="1.5" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="cursor-tag">Penny</span>
+                                <span class="cursor-comment">Toc, toc, toc!</span>
+                            </span>
+
+                            <span class="collab-cursor cursor-leonard" aria-hidden="true">
+                                <svg class="cursor-arrow" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 3L20 11L12.5 13.5L10 21L4 3Z" fill="currentColor" stroke="#050816" stroke-width="1.5" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="cursor-tag">Leonard</span>
+                                <span class="cursor-comment">Bazinga! ⚛️</span>
+                            </span>
+                        </span>
+                    </h1>
                     <p>
                         Saiba mais sobre uma das melhores sitcoms de todos os tempos — personagens, curiosidades e diversão geek.
                     </p>
@@ -112,73 +142,78 @@
                 </div>
             </section>
 
-            <section class="quotes-banner" id="frases" aria-labelledby="frases-title">
-                <div class="card quote-card">
-                    <h2 id="frases-title">FRASES ICÔNICAS</h2>
-                    <blockquote class="quote-box" aria-live="polite">
-                        <p id="quote-text">"Bazinga!"</p>
-                        <footer id="quote-author">— Sheldon Cooper</footer>
-                    </blockquote>
-                    <button type="button" id="new-quote-btn" class="btn-primary">
-                        NOVA FRASE
-                    </button>
-                </div>
-            </section>
+            <div class="nexus-stage">
+                <canvas id="nexus-rays-canvas" class="nexus-rays-canvas" aria-hidden="true"></canvas>
+                <div class="nexus-core" aria-hidden="true"></div>
 
-            <section class="game-banner" id="jogo" aria-labelledby="jogo-title">
-                <div class="card game-card">
-                    <h2 id="jogo-title">PEDRA, PAPEL, TESOURA, LAGARTO, SPOCK</h2>
-                    <p class="game-intro">
-                        O clássico jogo expandido popularizado por Sheldon Cooper. Escolha sua jogada contra o computador!
-                    </p>
-
-                    <div class="scoreboard" aria-label="Placar do jogo">
-                        <div class="score-box">
-                            <span>Você</span>
-                            <strong id="player-score">0</strong>
-                        </div>
-                        <div class="score-box">
-                            <span>Empates</span>
-                            <strong id="draw-score">0</strong>
-                        </div>
-                        <div class="score-box">
-                            <span>Sheldon</span>
-                            <strong id="cpu-score">0</strong>
-                        </div>
-                    </div>
-
-                    <div class="choices-grid" role="group" aria-label="Escolha sua jogada">
-                        <button type="button" class="choice-btn" data-choice="pedra">
-                            <span class="choice-emoji" aria-hidden="true">🪨</span>
-                            <span>Pedra</span>
-                        </button>
-                        <button type="button" class="choice-btn" data-choice="papel">
-                            <span class="choice-emoji" aria-hidden="true">📄</span>
-                            <span>Papel</span>
-                        </button>
-                        <button type="button" class="choice-btn" data-choice="tesoura">
-                            <span class="choice-emoji" aria-hidden="true">✂️</span>
-                            <span>Tesoura</span>
-                        </button>
-                        <button type="button" class="choice-btn" data-choice="lagarto">
-                            <span class="choice-emoji" aria-hidden="true">🦎</span>
-                            <span>Lagarto</span>
-                        </button>
-                        <button type="button" class="choice-btn" data-choice="spock">
-                            <span class="choice-emoji" aria-hidden="true">🖖</span>
-                            <span>Spock</span>
+                <section class="quotes-banner" id="frases" aria-labelledby="frases-title">
+                    <div class="card quote-card">
+                        <h2 id="frases-title">FRASES ICÔNICAS</h2>
+                        <blockquote class="quote-box" aria-live="polite">
+                            <p id="quote-text">"Bazinga!"</p>
+                            <footer id="quote-author">— Sheldon Cooper</footer>
+                        </blockquote>
+                        <button type="button" id="new-quote-btn" class="btn-primary">
+                            NOVA FRASE
                         </button>
                     </div>
+                </section>
 
-                    <div class="game-result" id="game-result" aria-live="polite">
-                        Escolha uma opção acima para começar!
+                <section class="game-banner" id="jogo" aria-labelledby="jogo-title">
+                    <div class="card game-card">
+                        <h2 id="jogo-title">PEDRA, PAPEL, TESOURA, LAGARTO, SPOCK</h2>
+                        <p class="game-intro">
+                            O clássico jogo expandido popularizado por Sheldon Cooper. Escolha sua jogada contra o computador!
+                        </p>
+
+                        <div class="scoreboard" aria-label="Placar do jogo">
+                            <div class="score-box">
+                                <span>Você</span>
+                                <strong id="player-score">0</strong>
+                            </div>
+                            <div class="score-box">
+                                <span>Empates</span>
+                                <strong id="draw-score">0</strong>
+                            </div>
+                            <div class="score-box">
+                                <span>Sheldon</span>
+                                <strong id="cpu-score">0</strong>
+                            </div>
+                        </div>
+
+                        <div class="choices-grid" role="group" aria-label="Escolha sua jogada">
+                            <button type="button" class="choice-btn" data-choice="pedra">
+                                <span class="choice-emoji" aria-hidden="true">🪨</span>
+                                <span>Pedra</span>
+                            </button>
+                            <button type="button" class="choice-btn" data-choice="papel">
+                                <span class="choice-emoji" aria-hidden="true">📄</span>
+                                <span>Papel</span>
+                            </button>
+                            <button type="button" class="choice-btn" data-choice="tesoura">
+                                <span class="choice-emoji" aria-hidden="true">✂️</span>
+                                <span>Tesoura</span>
+                            </button>
+                            <button type="button" class="choice-btn" data-choice="lagarto">
+                                <span class="choice-emoji" aria-hidden="true">🦎</span>
+                                <span>Lagarto</span>
+                            </button>
+                            <button type="button" class="choice-btn" data-choice="spock">
+                                <span class="choice-emoji" aria-hidden="true">🖖</span>
+                                <span>Spock</span>
+                            </button>
+                        </div>
+
+                        <div class="game-result" id="game-result" aria-live="polite">
+                            Escolha uma opção acima para começar!
+                        </div>
+
+                        <button type="button" id="reset-game-btn" class="btn-secondary btn-small">
+                            Zerar Placar
+                        </button>
                     </div>
-
-                    <button type="button" id="reset-game-btn" class="btn-secondary btn-small">
-                        Zerar Placar
-                    </button>
-                </div>
-            </section>
+                </section>
+            </div>
         </main>
 
         <footer>

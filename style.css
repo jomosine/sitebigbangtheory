@@ -242,9 +242,218 @@ body::-webkit-scrollbar-thumb {
     font-family: "Space Grotesk", sans-serif;
     font-size: clamp(28px, 4vw, 44px);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.25;
     color: #ffffff;
     letter-spacing: 0.5px;
+}
+
+/* Cursor Text (efeito colaborativo com personagens) */
+.cursor-text-stage {
+    position: relative;
+    display: inline-block;
+    padding: 4px 12px;
+    margin: 4px 2px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.cursor-word {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    transition: color 300ms ease;
+}
+
+.cursor-text-stage.is-selecting .cursor-word {
+    color: #ecfdf5;
+}
+
+.cursor-selection {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 10px;
+    background: rgba(52, 211, 153, 0.16);
+    border: 2px dashed rgba(52, 211, 153, 0.85);
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.24);
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
+    pointer-events: none;
+}
+
+.cursor-selection::before,
+.cursor-selection::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--emerald);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.cursor-selection::before {
+    top: -5px;
+    left: -5px;
+}
+
+.cursor-selection::after {
+    bottom: -5px;
+    right: -5px;
+}
+
+.cursor-text-stage.is-selecting .cursor-selection {
+    transform: scaleX(1);
+    opacity: 1;
+}
+
+.collab-cursor {
+    position: absolute;
+    z-index: 10;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 4px;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 320ms ease;
+}
+
+.cursor-arrow {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+.cursor-tag {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #050816;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    white-space: nowrap;
+}
+
+.cursor-comment {
+    position: absolute;
+    top: 32px;
+    left: 16px;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 6px 10px;
+    border-radius: 10px 10px 10px 2px;
+    background: rgba(15, 23, 42, 0.94);
+    color: #f8fafc;
+    border: 1px solid currentColor;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+    transition: opacity 260ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-text-stage.is-commenting .cursor-comment {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Sheldon (Esmeralda) */
+.cursor-sheldon {
+    top: -18px;
+    left: -14px;
+    color: #34d399;
+    transform: translate(-42px, -34px);
+}
+
+.cursor-sheldon .cursor-tag {
+    background: #34d399;
+}
+
+.cursor-text-stage.is-gathering .cursor-sheldon {
+    opacity: 1;
+    transform: translate(8px, -4px);
+}
+
+/* Penny (Rosa) */
+.cursor-penny {
+    top: -16px;
+    right: -10px;
+    color: #fb7185;
+    transform: translate(42px, -30px);
+}
+
+.cursor-penny .cursor-tag {
+    background: #fb7185;
+}
+
+.cursor-penny .cursor-comment {
+    left: auto;
+    right: 6px;
+    border-radius: 10px 10px 2px 10px;
+    transition-delay: 140ms;
+}
+
+.cursor-text-stage.is-gathering .cursor-penny {
+    opacity: 1;
+    transform: translate(-8px, 2px);
+}
+
+/* Leonard (Azul) */
+.cursor-leonard {
+    bottom: -14px;
+    left: 48%;
+    color: #38bdf8;
+    transform: translate(-20px, 34px);
+}
+
+.cursor-leonard .cursor-tag {
+    background: #38bdf8;
+}
+
+.cursor-leonard .cursor-comment {
+    top: 28px;
+    transition-delay: 280ms;
+}
+
+.cursor-text-stage.is-gathering .cursor-leonard {
+    opacity: 1;
+    transform: translate(-18px, 6px);
+}
+
+@media (max-width: 640px) {
+    .cursor-comment {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    .cursor-sheldon .cursor-comment {
+        top: -30px;
+        left: 0;
+    }
+
+    .cursor-penny .cursor-comment {
+        top: -30px;
+        right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor-selection,
+    .collab-cursor,
+    .cursor-comment {
+        transition: none;
+    }
 }
 
 .wrapper main .first-banner .card p {
@@ -543,10 +752,65 @@ body::-webkit-scrollbar-thumb {
     color: #e2e8f0;
 }
 
+/* Nexus Rays Stage (Frases + Jogo) */
+.nexus-stage {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(
+        circle at 50% 42%,
+        rgba(16, 185, 129, 0.16) 0%,
+        #050816 58%,
+        #030612 100%
+    );
+}
+
+.nexus-rays-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.nexus-core {
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    width: 340px;
+    height: 340px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(110, 231, 183, 0.42) 0%,
+        rgba(16, 185, 129, 0.2) 38%,
+        rgba(56, 189, 248, 0.08) 62%,
+        transparent 75%
+    );
+    filter: blur(26px);
+    pointer-events: none;
+    z-index: 0;
+    animation: nexusPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes nexusPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.92);
+        opacity: 0.72;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.12);
+        opacity: 1;
+    }
+}
+
 /* Frases Icônicas */
 .quotes-banner {
-    background: radial-gradient(circle at top center, rgba(16, 185, 129, 0.14), var(--bg-dark) 70%);
-    padding: 80px 24px;
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    padding: 80px 24px 36px;
     display: flex;
     justify-content: center;
 }
@@ -633,8 +897,10 @@ body::-webkit-scrollbar-thumb {
 
 /* Mini-game */
 .game-banner {
-    background: linear-gradient(180deg, var(--bg-dark) 0%, #071126 100%);
-    padding: 40px 24px 88px;
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    padding: 36px 24px 88px;
     display: flex;
     justify-content: center;
 }

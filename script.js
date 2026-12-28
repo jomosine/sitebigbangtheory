@@ -379,3 +379,205 @@ backToTopBtn.addEventListener("click", () => {
 
 // Inicialização
 renderCharacters("todos");
+
+// Cursor Text colaborativo no título principal
+const cursorStage = document.getElementById("cursor-text-stage");
+
+if (cursorStage) {
+    let cursorTimers = [];
+
+    const clearCursorTimers = () => {
+        cursorTimers.forEach((id) => clearTimeout(id));
+        cursorTimers = [];
+    };
+
+    const runCursorSequence = () => {
+        clearCursorTimers();
+        cursorStage.classList.remove("is-gathering", "is-selecting", "is-commenting");
+
+        cursorTimers.push(
+            setTimeout(() => {
+                cursorStage.classList.add("is-gathering");
+            }, 180),
+            setTimeout(() => {
+                cursorStage.classList.add("is-selecting");
+            }, 720),
+            setTimeout(() => {
+                cursorStage.classList.add("is-commenting");
+            }, 1180),
+            setTimeout(() => {
+                cursorStage.classList.remove("is-commenting", "is-selecting");
+            }, 5200),
+            setTimeout(() => {
+                cursorStage.classList.remove("is-gathering");
+            }, 5750),
+            setTimeout(() => {
+                runCursorSequence();
+            }, 6700)
+        );
+    };
+
+    cursorStage.addEventListener("mouseenter", () => {
+        clearCursorTimers();
+        cursorStage.classList.add("is-gathering", "is-selecting", "is-commenting");
+    });
+
+    cursorStage.addEventListener("mouseleave", () => {
+        runCursorSequence();
+    });
+
+    cursorStage.addEventListener("click", () => {
+        runCursorSequence();
+    });
+
+    runCursorSequence();
+}
+
+// Nexus Rays (raios de laser irradiando de um núcleo luminoso)
+const nexusCanvas = document.getElementById("nexus-rays-canvas");
+
+if (nexusCanvas) {
+    const ctx = nexusCanvas.getContext("2d");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let rafId = null;
+
+    const rayColors = [
+        "52, 211, 153",  // esmeralda
+        "16, 185, 129",  // verde médio
+        "56, 189, 248"   // azul ciano
+    ];
+
+    const rays = Array.from({ length: 20 }, (_, i) => ({
+        angle: (i / 20) * Math.PI * 2,
+        speed: (i % 2 === 0 ? 1 : -1) * (0.00018 + (i % 5) * 0.00006),
+        spread: 0.025 + (i % 4) * 0.012,
+        lengthRatio: 0.72 + (i % 3) * 0.16,
+        alpha: 0.14 + (i % 4) * 0.045,
+        phase: i * 0.7,
+        color: rayColors[i % rayColors.length]
+    }));
+
+    const motes = Array.from({ length: 28 }, (_, i) => ({
+        angle: Math.random() * Math.PI * 2,
+        dist: Math.random(),
+        speed: 0.0012 + (i % 5) * 0.00045,
+        size: 1.2 + (i % 3) * 0.8,
+        color: rayColors[i % rayColors.length]
+    }));
+
+    const resizeCanvas = () => {
+        const rect = nexusCanvas.parentElement.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        nexusCanvas.width = Math.max(1, Math.floor(width * dpr));
+        nexusCanvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = (time) => {
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width * 0.5;
+        const cy = height * 0.44;
+        const maxRadius = Math.hypot(width, height) * 0.68;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        // Núcleo brilhante central
+        const corePulse = 1 + Math.sin(time * 0.002) * 0.08;
+        const coreGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 170 * corePulse);
+        coreGrad.addColorStop(0, "rgba(236, 253, 245, 0.75)");
+        coreGrad.addColorStop(0.22, "rgba(52, 211, 153, 0.38)");
+        coreGrad.addColorStop(0.55, "rgba(16, 185, 129, 0.12)");
+        coreGrad.addColorStop(1, "rgba(5, 8, 22, 0)");
+
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 170 * corePulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Raios de laser
+        rays.forEach((ray) => {
+            const currentAngle = ray.angle + time * ray.speed;
+            const pulse = 0.75 + 0.25 * Math.sin(time * 0.0018 + ray.phase);
+            const len = maxRadius * ray.lengthRatio;
+            const halfSpread = ray.spread * (0.9 + 0.15 * pulse);
+
+            const x1 = cx + Math.cos(currentAngle - halfSpread) * len;
+            const y1 = cy + Math.sin(currentAngle - halfSpread) * len;
+            const x2 = cx + Math.cos(currentAngle + halfSpread) * len;
+            const y2 = cy + Math.sin(currentAngle + halfSpread) * len;
+
+            const beamGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, len);
+            beamGrad.addColorStop(0, `rgba(${ray.color}, ${(ray.alpha * 1.6 * pulse).toFixed(3)})`);
+            beamGrad.addColorStop(0.45, `rgba(${ray.color}, ${(ray.alpha * 0.75 * pulse).toFixed(3)})`);
+            beamGrad.addColorStop(1, `rgba(${ray.color}, 0)`);
+
+            ctx.fillStyle = beamGrad;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.closePath();
+            ctx.fill();
+
+            // Feixe central fino de alta intensidade
+            const tipX = cx + Math.cos(currentAngle) * (len * 0.92);
+            const tipY = cy + Math.sin(currentAngle) * (len * 0.92);
+            const lineGrad = ctx.createLinearGradient(cx, cy, tipX, tipY);
+            lineGrad.addColorStop(0, `rgba(236, 253, 245, ${(0.28 * pulse).toFixed(3)})`);
+            lineGrad.addColorStop(0.5, `rgba(${ray.color}, ${(0.18 * pulse).toFixed(3)})`);
+            lineGrad.addColorStop(1, `rgba(${ray.color}, 0)`);
+
+            ctx.strokeStyle = lineGrad;
+            ctx.lineWidth = 1.25;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(tipX, tipY);
+            ctx.stroke();
+        });
+
+        // Partículas de energia irradiando
+        motes.forEach((mote) => {
+            if (!reducedMotion) {
+                mote.dist += mote.speed;
+                if (mote.dist > 1) {
+                    mote.dist = 0.04;
+                    mote.angle = Math.random() * Math.PI * 2;
+                }
+            }
+            const r = mote.dist * maxRadius * 0.85;
+            const mx = cx + Math.cos(mote.angle) * r;
+            const my = cy + Math.sin(mote.angle) * r;
+            const fade = Math.sin(mote.dist * Math.PI) * 0.7;
+
+            ctx.fillStyle = `rgba(${mote.color}, ${fade.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(mx, my, mote.size, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        ctx.restore();
+    };
+
+    const animate = (time) => {
+        drawFrame(time);
+        if (!reducedMotion) {
+            rafId = requestAnimationFrame(animate);
+        }
+    };
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    if ("ResizeObserver" in window) {
+        new ResizeObserver(resizeCanvas).observe(nexusCanvas.parentElement);
+    }
+
+    rafId = requestAnimationFrame(animate);
+}
