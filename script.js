@@ -581,3 +581,22 @@ if (nexusCanvas) {
 
     rafId = requestAnimationFrame(animate);
 }
+
+// PrismaticBurst WebGL2 na seção de Personagens
+if (typeof window.initPrismaticBurst === "function") {
+    window.initPrismaticBurst(document.getElementById("characters-burst-bg"), {
+        colors: ["#10B981", "#06B6D4", "#34D399"],
+        animationType: "rotate3d",
+        intensity: 1.8,
+        speed: 0.35,
+        zoom: 0.9,
+        rayWidth: 1.1,
+        twist: 0.2,
+        centerFade: 0.85,
+        glow: 0.35,
+        fade: 0.2,
+        mouseInteraction: true,
+        clickBurst: true,
+        intro: true
+    });
+}
